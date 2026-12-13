@@ -4,8 +4,12 @@ from PIL import Image, ImageOps
 
 def build_page(image):
     """사진 비율을 유지하면서 흰색 페이지 중앙에 배치합니다."""
-    # TODO C: 아래 한 줄을 지우고 여기에 작성하세요.
-    raise NotImplementedError("C: build_page")
+    page = Image.new("RGB", (1240, 1754), "white")
+    fitted = ImageOps.contain(image, (1140, 1654))
+    left = (page.width - fitted.width) // 2
+    top = (page.height - fitted.height) // 2
+    page.paste(fitted, (left, top))
+    return page
 
 
 def save_pdf(pages, output):
